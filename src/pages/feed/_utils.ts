@@ -22,7 +22,7 @@ const serializeEntry = (entry: Entry, site: URL | undefined) => ({
 });
 
 /**
- * Shared JSON feed shape for doctor.json and admin.json: newest-first,
+ * JSON feed shape of doctor.json: newest-first,
  * capped at 20 releases, media paths resolved to absolute URLs.
  */
 export const feedResponse = (releases: Release[], site: URL | undefined) => {

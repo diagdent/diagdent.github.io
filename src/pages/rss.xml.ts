@@ -13,7 +13,7 @@ const escapeXml = (value: string) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
 
-/** Full (admin-view) feed of every published release. */
+/** Feed of every published release (doctor entries only). */
 export const GET: APIRoute = async ({ site }) => {
   const releases = (await getCollection('releases'))
     .map(({ data }) => data)
@@ -23,10 +23,7 @@ export const GET: APIRoute = async ({ site }) => {
     .map((release) => {
       const title = `${PRODUCT_NAMES[release.product]} ${release.version}`;
       const anchor = `v${release.version.replaceAll('.', '-')}`;
-      const link = new URL(
-        release.product === 'web' ? `/admin/#${anchor}` : '/admin/',
-        site,
-      ).href;
+      const link = new URL(`/#${anchor}`, site).href;
       const description = release.entries
         .map((entry) => `• ${entry.text}`)
         .join('\n');
@@ -46,7 +43,7 @@ export const GET: APIRoute = async ({ site }) => {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0"><channel>',
     '<title>DiagDent – historia zmian</title>',
-    `<link>${new URL('/admin/', site).href}</link>`,
+    `<link>${new URL('/', site).href}</link>`,
     '<description>Pełna historia zmian systemu DiagDent</description>',
     '<language>pl</language>',
     items,

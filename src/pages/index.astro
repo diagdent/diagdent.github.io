@@ -5,10 +5,7 @@ import Base from '../layouts/Base.astro';
 import { newestFirst } from '../newestFirst';
 
 const releases = (await getCollection('releases', ({ data }) => data.product === 'web'))
-  .map(({ data }) => ({
-    ...data,
-    entries: data.entries.filter((entry) => entry.audience === 'doctor'),
-  }))
+  .map(({ data }) => data)
   .filter((release) => release.entries.length > 0)
   .sort(newestFirst);
 ---
