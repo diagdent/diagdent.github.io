@@ -7,7 +7,7 @@ interface Media {
 }
 interface Entry {
   text: string;
-  audience: 'doctor' | 'admin';
+  audience: 'doctor';
   media?: Media;
   spotlight?: { route: string; anchor: string };
 }
@@ -15,10 +15,8 @@ interface Props {
   version: string;
   date: Date;
   entries: Entry[];
-  /** Show per-entry audience badges (admin page only). */
-  showAudience?: boolean;
 }
-const { version, date, entries, showAudience = false } = Astro.props;
+const { version, date, entries } = Astro.props;
 const formatted = new Intl.DateTimeFormat('pl-PL', {
   day: 'numeric',
   month: 'long',
@@ -43,9 +41,6 @@ const clipMime = (src: string) =>
       entries.map((entry) => (
         <li>
           {entry.text}
-          {showAudience && entry.audience === 'admin' && (
-            <span class="badge">admin</span>
-          )}
           {entry.media?.type === 'image' && (
             <img
               class="release-media"
