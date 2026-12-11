@@ -9,8 +9,7 @@ Public changelog for the DiagDent system, published to GitHub Pages.
 This repo and its site are public, so they hold `doctor` entries only. Admin
 entries (web and consent app) live in the private `namimed-api` repo
 (`src/changelog/releases/`); the app shows them to Admin and Manager accounts
-behind the login, merged with this feed. The admin entries published here
-before 2026-12 remain in this repo's git history.
+behind the login, merged with this feed.
 
 GitHub Pages serves `Access-Control-Allow-Origin: *`, so the app can fetch the
 JSON feed cross-origin without any extra configuration.
