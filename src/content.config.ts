@@ -6,13 +6,13 @@ import { z } from 'astro/zod';
  * One Release File per shipped release, written by the Release Skill
  * (web) or by consent-app's release.py (consent-app).
  *
- * Audience tiers are nested: `doctor` entries appear on both pages,
- * `admin` entries on the admin page only. `internal` changes are never
- * written to this repo at all.
+ * This repo is public, so it holds `doctor` entries only. `admin` entries
+ * live in the private namimed-api repo and the app serves them behind the
+ * login (DIA-506); `internal` changes are never written anywhere public.
  *
  * Media files live in `public/media/<version>/` and are referenced
- * site-absolute (`/media/...`) so the same path works on both pages
- * and in the JSON feeds.
+ * site-absolute (`/media/...`) so the same path works on the page
+ * and in the JSON feed.
  */
 const releases = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './releases' }),
@@ -24,7 +24,7 @@ const releases = defineCollection({
       .array(
         z.object({
           text: z.string(),
-          audience: z.enum(['doctor', 'admin']),
+          audience: z.enum(['doctor']),
           /** Optional screenshot or short clip illustrating the entry. */
           media: z
             .object({

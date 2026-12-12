@@ -21,7 +21,6 @@ const { title, description } = Astro.props;
         --text: #1c2430;
         --muted: #64707f;
         --accent: #0e7490;
-        --accent-soft: #e0f2f7;
         --border: #e3e7ec;
       }
       @media (prefers-color-scheme: dark) {
@@ -31,7 +30,6 @@ const { title, description } = Astro.props;
           --text: #e7ecf2;
           --muted: #93a0b0;
           --accent: #38bdc8;
-          --accent-soft: #123a44;
           --border: #263241;
         }
       }
@@ -106,28 +104,10 @@ const { title, description } = Astro.props;
         border: 1px solid var(--border);
         border-radius: 8px;
       }
-      .badge {
-        display: inline-block;
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--accent);
-        background: var(--accent-soft);
-        border-radius: 999px;
-        padding: 0.1rem 0.6rem;
-      }
       footer.site {
         margin-top: 3rem;
         color: var(--muted);
         font-size: 0.875rem;
-      }
-      section.product + section.product {
-        margin-top: 3rem;
-      }
-      section.product > h2 {
-        font-size: 1.35rem;
-        margin: 0 0 1rem;
       }
     </style>
   </head>
